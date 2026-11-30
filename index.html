@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exact Age &amp; Life in Weeks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <main class="container">
+    <div class="top-controls">
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Switch theme" title="Switch dark/light theme">
+        <span id="theme-icon" aria-hidden="true">☀️</span>
+        <span id="theme-label">Light</span>
+      </button>
+    </div>
+
+    <!-- One-time Onboarding Screen -->
+    <section id="onboarding-card" class="onboarding-card" hidden aria-label="Enter birth details">
+      <h1 class="onboarding-title">When were you born?</h1>
+      <p class="onboarding-subtitle">Saved locally in your browser — you won’t be asked again.</p>
+      <form id="onboarding-form" class="onboarding-form">
+        <label class="field">
+          <span>Date of Birth</span>
+          <input id="dob-input" type="date" required />
+        </label>
+        <label class="field">
+          <span>Birth Time <small>(optional)</small></span>
+          <input id="time-input" type="time" step="1" />
+        </label>
+        <button class="primary-btn" type="submit">Continue</button>
+      </form>
+    </section>
+
+    <div id="app-shell" class="app-shell" hidden>
+      <nav class="view-switcher" role="tablist" aria-label="Page view">
+      <button
+        id="tab-age"
+        class="switch-btn active"
+        type="button"
+        role="tab"
+        aria-selected="true"
+        aria-controls="page-age"
+      >
+        Exact Age
+      </button>
+      <button
+        id="tab-weeks"
+        class="switch-btn"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        aria-controls="page-weeks"
+      >
+        Life in Weeks
+      </button>
+    </nav>
+
+    <!-- Page 1: Exact Age -->
+    <section id="page-age" class="page active" role="tabpanel" aria-labelledby="tab-age">
+      <section class="hero-card" aria-live="polite">
+        <p class="eyebrow" id="birth-label">Born --</p>
+
+        <div class="age-display" role="timer" aria-label="Exact decimal age">
+          <span class="age-integer" id="age-integer">--</span><span class="age-decimal" id="age-decimal">.--------</span>
+        </div>
+
+        <p class="age-unit">YEARS OLD</p>
+
+        <div class="year-progress-wrap">
+          <div class="year-progress-header">
+            <span>Current Year Progress</span>
+            <span id="year-progress-pct" class="mono">--%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="year-progress-bar">
+            <div class="progress-fill" id="year-progress-fill"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Detailed time breakdown">
+        <article class="stat-card">
+          <span class="stat-label">Total Days</span>
+          <span class="stat-value mono" id="stat-days">--</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Total Hours</span>
+          <span class="stat-value mono" id="stat-hours">--</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Next Birthday</span>
+          <span class="stat-value mono" id="stat-next-bday">--</span>
+        </article>
+      </section>
+
+      <footer class="footer">
+        <span id="current-time-label" class="mono">--</span>
+      </footer>
+    </section>
+
+    <!-- Page 2: Life in Weeks (90 Years) -->
+    <section id="page-weeks" class="page" role="tabpanel" aria-labelledby="tab-weeks" hidden>
+      <div class="weeks-card">
+        <header class="weeks-header">
+          <div class="weeks-title-row">
+            <h1 class="weeks-title">A <span id="weeks-total-years-title" class="title-years">90</span>-Year Human Life in <span>Weeks</span></h1>
+            <div class="years-picker" id="years-picker">
+              <button
+                id="years-picker-btn"
+                class="years-picker-btn"
+                type="button"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                title="Scroll or click to change total years"
+              >
+                <span class="years-picker-label">Years</span>
+                <span id="years-picker-value" class="years-picker-value mono">90</span>
+                <span class="years-picker-arrows" aria-hidden="true">⇅</span>
+              </button>
+              <div id="years-wheel-popover" class="years-wheel-popover" hidden>
+                <div class="wheel-highlight" aria-hidden="true"></div>
+                <div id="years-wheel" class="years-wheel" role="listbox" aria-label="Total years"></div>
+              </div>
+            </div>
+          </div>
+          <p class="weeks-subtitle" id="weeks-summary">-- of 4,680 weeks lived</p>
+        </header>
+
+        <div class="weeks-bracket" aria-hidden="true">
+          <span class="bracket-line"></span>
+          <span class="bracket-text">Each row is 52 weeks = 1 year</span>
+          <span class="bracket-line"></span>
+        </div>
+
+        <div class="weeks-grid-layout">
+          <div class="weeks-rows" id="weeks-rows" aria-label="90-year life grid in weeks"></div>
+        </div>
+
+        <div class="weeks-footer">
+          <div class="weeks-legend">
+            <span class="legend-item"><i class="dot lived"></i> Lived</span>
+            <span class="legend-item"><i class="dot current"></i> This Week</span>
+            <span class="legend-item"><i class="dot future"></i> Future</span>
+          </div>
+          <div class="turning-90">
+            <span class="milestone-dot purple"></span>
+            <span id="turning-label">Turning 90</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
