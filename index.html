@@ -7,26 +7,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="ambient-glow" aria-hidden="true"></div>
-
   <main class="container">
-    <div class="top-controls">
-      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Switch theme" title="Switch dark/light theme">
-        <span id="theme-icon" aria-hidden="true">☀️</span>
-        <span id="theme-label">Light</span>
-      </button>
-    </div>
-
     <!-- One-time Onboarding Screen -->
     <section id="onboarding-card" class="onboarding-card" hidden aria-label="Enter birth details">
-      <h1 class="onboarding-title">When were you born?</h1>
-      <p class="onboarding-subtitle">Saved locally in your browser — you won’t be asked again.</p>
+      <div class="onboarding-header">
+        <h1 class="onboarding-title">Enter your birth date</h1>
+        <button id="theme-toggle-onboarding" class="theme-btn" type="button" aria-label="Switch theme">
+          <span class="theme-label">Light</span>
+        </button>
+      </div>
+      <p class="onboarding-subtitle">Stored locally in your browser. You won’t be asked again.</p>
       <form id="onboarding-form" class="onboarding-form">
         <label class="field">
           <span>Date of Birth</span>
@@ -41,77 +37,127 @@
     </section>
 
     <div id="app-shell" class="app-shell" hidden>
-      <nav class="view-switcher" role="tablist" aria-label="Page view">
-      <button
-        id="tab-age"
-        class="switch-btn active"
-        type="button"
-        role="tab"
-        aria-selected="true"
-        aria-controls="page-age"
-      >
-        Exact Age
-      </button>
-      <button
-        id="tab-weeks"
-        class="switch-btn"
-        type="button"
-        role="tab"
-        aria-selected="false"
-        aria-controls="page-weeks"
-      >
-        Life in Weeks
-      </button>
-    </nav>
+      <header class="topbar">
+        <nav class="view-switcher" role="tablist" aria-label="Page view">
+          <button
+            id="tab-age"
+            class="switch-btn active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="page-age"
+          >
+            Exact Age
+          </button>
+          <button
+            id="tab-weeks"
+            class="switch-btn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="page-weeks"
+          >
+            Life in Weeks
+          </button>
+          <button
+            id="tab-milestones"
+            class="switch-btn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="page-milestones"
+          >
+            Milestones
+          </button>
+          <button
+            id="tab-budget"
+            class="switch-btn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="page-budget"
+          >
+            Time Budget
+          </button>
+          <button
+            id="tab-snapshot"
+            class="switch-btn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="page-snapshot"
+          >
+            Snapshot
+          </button>
+          <button
+            id="tab-settings"
+            class="switch-btn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="page-settings"
+          >
+            Settings
+          </button>
+        </nav>
 
-    <!-- Page 1: Exact Age -->
-    <section id="page-age" class="page active" role="tabpanel" aria-labelledby="tab-age">
-      <section class="hero-card" aria-live="polite">
-        <p class="eyebrow" id="birth-label">Born --</p>
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Switch theme" title="Switch dark/light theme">
+          <span id="theme-icon" class="theme-dot" aria-hidden="true"></span>
+          <span id="theme-label" class="theme-label">Light</span>
+        </button>
+      </header>
 
-        <div class="age-display" role="timer" aria-label="Exact decimal age">
-          <span class="age-integer" id="age-integer">--</span><span class="age-decimal" id="age-decimal">.--------</span>
-        </div>
+      <!-- Page 1: Exact Age -->
+      <section id="page-age" class="page active" role="tabpanel" aria-labelledby="tab-age">
+        <section class="hero-block" aria-live="polite">
+          <p class="eyebrow" id="birth-label">Born --</p>
 
-        <p class="age-unit">YEARS OLD</p>
-
-        <div class="year-progress-wrap">
-          <div class="year-progress-header">
-            <span>Current Year Progress</span>
-            <span id="year-progress-pct" class="mono">--%</span>
+          <div class="age-display" role="timer" aria-label="Exact decimal age">
+            <span class="age-integer" id="age-integer">--</span><span class="age-decimal" id="age-decimal">.--------</span>
           </div>
-          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="year-progress-bar">
-            <div class="progress-fill" id="year-progress-fill"></div>
+
+          <p class="age-unit mono" id="age-ymd">-- YEARS · -- MONTHS · -- DAYS</p>
+
+          <div class="year-progress-wrap">
+            <div class="year-progress-header">
+              <span>Year Progress</span>
+              <span id="year-progress-pct" class="mono">--%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="year-progress-bar">
+              <div class="progress-fill" id="year-progress-fill"></div>
+            </div>
           </div>
-        </div>
+        </section>
+
+        <section class="stats-row" aria-label="Detailed time breakdown">
+          <article class="stat-cell">
+            <span class="stat-label">Total Days</span>
+            <span class="stat-value mono" id="stat-days">--</span>
+          </article>
+          <article class="stat-cell">
+            <span class="stat-label">Total Hours</span>
+            <span class="stat-value mono" id="stat-hours">--</span>
+          </article>
+          <article class="stat-cell">
+            <span class="stat-label">Next Birthday</span>
+            <span class="stat-value mono" id="stat-next-bday">--</span>
+          </article>
+        </section>
+
+        <footer class="footer">
+          <span id="current-time-label" class="mono">--</span>
+        </footer>
       </section>
 
-      <section class="stats-grid" aria-label="Detailed time breakdown">
-        <article class="stat-card">
-          <span class="stat-label">Total Days</span>
-          <span class="stat-value mono" id="stat-days">--</span>
-        </article>
-        <article class="stat-card">
-          <span class="stat-label">Total Hours</span>
-          <span class="stat-value mono" id="stat-hours">--</span>
-        </article>
-        <article class="stat-card">
-          <span class="stat-label">Next Birthday</span>
-          <span class="stat-value mono" id="stat-next-bday">--</span>
-        </article>
-      </section>
+      <!-- Page 2: Life in Weeks -->
+      <section id="page-weeks" class="page" role="tabpanel" aria-labelledby="tab-weeks" hidden>
+        <div class="weeks-block">
+          <header class="weeks-header">
+            <div class="weeks-title-group">
+              <h1 class="weeks-title"><span id="weeks-total-years-title" class="title-years">90</span>-Year Life in Weeks</h1>
+              <p class="weeks-subtitle mono" id="weeks-summary">-- of 4,680 weeks</p>
+            </div>
 
-      <footer class="footer">
-        <span id="current-time-label" class="mono">--</span>
-      </footer>
-    </section>
-
-    <!-- Page 2: Life in Weeks (90 Years) -->
-    <section id="page-weeks" class="page" role="tabpanel" aria-labelledby="tab-weeks" hidden>
-      <div class="weeks-card">
-        <header class="weeks-header">
-          <div class="weeks-title-row">
-            <h1 class="weeks-title">A <span id="weeks-total-years-title" class="title-years">90</span>-Year Human Life in <span>Weeks</span></h1>
             <div class="years-picker" id="years-picker">
               <button
                 id="years-picker-btn"
@@ -121,42 +167,139 @@
                 aria-expanded="false"
                 title="Scroll or click to change total years"
               >
-                <span class="years-picker-label">Years</span>
-                <span id="years-picker-value" class="years-picker-value mono">90</span>
-                <span class="years-picker-arrows" aria-hidden="true">⇅</span>
+                <span class="years-picker-label">Span</span>
+                <span id="years-picker-value" class="years-picker-value mono">90y</span>
+                <span class="years-picker-arrows" aria-hidden="true">↕</span>
               </button>
               <div id="years-wheel-popover" class="years-wheel-popover" hidden>
                 <div class="wheel-highlight" aria-hidden="true"></div>
                 <div id="years-wheel" class="years-wheel" role="listbox" aria-label="Total years"></div>
               </div>
             </div>
+          </header>
+
+          <div class="weeks-grid-layout">
+            <div class="weeks-rows" id="weeks-rows" aria-label="Life grid in weeks"></div>
           </div>
-          <p class="weeks-subtitle" id="weeks-summary">-- of 4,680 weeks lived</p>
-        </header>
 
-        <div class="weeks-bracket" aria-hidden="true">
-          <span class="bracket-line"></span>
-          <span class="bracket-text">Each row is 52 weeks = 1 year</span>
-          <span class="bracket-line"></span>
-        </div>
-
-        <div class="weeks-grid-layout">
-          <div class="weeks-rows" id="weeks-rows" aria-label="90-year life grid in weeks"></div>
-        </div>
-
-        <div class="weeks-footer">
-          <div class="weeks-legend">
-            <span class="legend-item"><i class="dot lived"></i> Lived</span>
-            <span class="legend-item"><i class="dot current"></i> This Week</span>
-            <span class="legend-item"><i class="dot future"></i> Future</span>
-          </div>
-          <div class="turning-90">
-            <span class="milestone-dot purple"></span>
-            <span id="turning-label">Turning 90</span>
+          <div class="weeks-footer">
+            <div class="weeks-legend">
+              <span class="legend-item"><i class="dot lived"></i> Lived</span>
+              <span class="legend-item"><i class="dot current"></i> Current Week</span>
+              <span class="legend-item"><i class="dot future"></i> Remaining</span>
+            </div>
+            <div class="turning-label mono" id="turning-label">Turning 90</div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <!-- Page 3: Milestones -->
+      <section id="page-milestones" class="page" role="tabpanel" aria-labelledby="tab-milestones" hidden>
+        <div class="milestones-block">
+          <header class="milestones-header">
+            <div>
+              <h1 class="weeks-title">Life Milestones</h1>
+              <p class="weeks-subtitle" id="next-milestone-subtitle">Next up: --</p>
+            </div>
+            <div class="date-check-wrap">
+              <label class="date-check-label" for="check-date-input">Age on date</label>
+              <input id="check-date-input" class="date-check-input" type="date" />
+              <span id="check-date-result" class="date-check-result mono">--</span>
+            </div>
+          </header>
+
+          <div class="milestones-list" id="milestones-list" aria-label="Calculated life milestones"></div>
+        </div>
+      </section>
+
+      <!-- Page 4: Time Budget -->
+      <section id="page-budget" class="page" role="tabpanel" aria-labelledby="tab-budget" hidden>
+        <div class="panel-block">
+          <header class="panel-header">
+            <div>
+              <h1 class="weeks-title">Daily Time Budget</h1>
+              <p class="weeks-subtitle" id="budget-subtitle">Based on your lived days and selected lifespan</p>
+            </div>
+            <div class="budget-total-badge mono" id="budget-free-badge">Free: -- hrs/day</div>
+          </header>
+
+          <div class="budget-controls">
+            <label class="budget-field">
+              <span>Sleep (hrs/day)</span>
+              <input id="budget-sleep" type="number" min="0" max="24" step="0.5" value="8" />
+            </label>
+            <label class="budget-field">
+              <span>Work / Study (hrs/day)</span>
+              <input id="budget-work" type="number" min="0" max="24" step="0.5" value="8" />
+            </label>
+            <label class="budget-field">
+              <span>Meals &amp; Chores (hrs/day)</span>
+              <input id="budget-meals" type="number" min="0" max="24" step="0.5" value="2" />
+            </label>
+          </div>
+
+          <div class="budget-bar" id="budget-bar" aria-label="24-hour allocation bar">
+            <div class="budget-seg seg-sleep" id="seg-sleep"></div>
+            <div class="budget-seg seg-work" id="seg-work"></div>
+            <div class="budget-seg seg-meals" id="seg-meals"></div>
+            <div class="budget-seg seg-free" id="seg-free"></div>
+          </div>
+
+          <div class="budget-table" id="budget-table"></div>
+        </div>
+      </section>
+
+      <!-- Page 5: Birth Snapshot -->
+      <section id="page-snapshot" class="page" role="tabpanel" aria-labelledby="tab-snapshot" hidden>
+        <div class="panel-block">
+          <header class="panel-header">
+            <div>
+              <h1 class="weeks-title">Birth Snapshot</h1>
+              <p class="weeks-subtitle" id="snapshot-subtitle">--</p>
+            </div>
+          </header>
+
+          <div class="snapshot-grid" id="snapshot-grid"></div>
+        </div>
+      </section>
+
+      <!-- Page 6: Settings & Export -->
+      <section id="page-settings" class="page" role="tabpanel" aria-labelledby="tab-settings" hidden>
+        <div class="panel-block">
+          <header class="panel-header">
+            <div>
+              <h1 class="weeks-title">Settings &amp; Export</h1>
+              <p class="weeks-subtitle">Update your stored birth details or export a summary.</p>
+            </div>
+          </header>
+
+          <form id="settings-form" class="settings-form">
+            <div class="settings-inputs">
+              <label class="field">
+                <span>Date of Birth</span>
+                <input id="settings-dob-input" type="date" required />
+              </label>
+              <label class="field">
+                <span>Birth Time <small>(optional)</small></span>
+                <input id="settings-time-input" type="time" step="1" />
+              </label>
+            </div>
+            <div class="settings-actions">
+              <button class="primary-btn" type="submit">Save Changes</button>
+              <span id="settings-saved-msg" class="settings-saved-msg" hidden>Saved</span>
+            </div>
+          </form>
+
+          <div class="export-section">
+            <h2 class="section-subhead">Export Data</h2>
+            <div class="export-buttons">
+              <button id="export-json-btn" class="secondary-btn" type="button">Download JSON</button>
+              <button id="export-csv-btn" class="secondary-btn" type="button">Download CSV</button>
+              <button id="reset-data-btn" class="danger-btn" type="button">Reset Stored Data</button>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   </main>
 
